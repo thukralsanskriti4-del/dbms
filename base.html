@@ -1,0 +1,41 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Payroll &amp; Attendance - TechVista</title>
+<style>
+ body{font-family:Arial,sans-serif;margin:0;background:#f4f6f8;color:#222}
+ nav{background:#1f3a5f;padding:10px 20px}
+ nav a{color:#fff;margin-right:14px;text-decoration:none;font-size:14px}
+ nav span{color:#9fc3ff;float:right;font-size:13px}
+ main{padding:20px 30px}
+ table{border-collapse:collapse;background:#fff;margin-top:12px}
+ th,td{border:1px solid #ccc;padding:6px 12px;font-size:14px}
+ th{background:#e8eef6}
+ .flash{background:#fff3cd;border:1px solid #e0c36a;padding:8px 12px;margin-bottom:10px}
+ label{display:block;margin:8px 0 2px;font-size:13px}
+ input{padding:5px;width:300px} button{margin-top:12px;padding:7px 18px}
+ .filters label{display:inline;margin-right:6px} .filters input{width:90px;margin-right:12px}
+</style></head><body>
+<nav>
+ {% if session.emp_id %}
+  {% if session.role == 'HR_ADMIN' %}
+   <a href="{{ url_for('hr_employees') }}">Employees</a>
+   <a href="{{ url_for('hr_add_employee') }}">Add employee</a>
+   <a href="{{ url_for('hr_attendance') }}">Mark attendance</a>
+   <a href="{{ url_for('hr_leaves') }}">Leaves</a>
+   <a href="{{ url_for('hr_payroll_run') }}">Run payroll</a>
+   <a href="{{ url_for('hr_payroll_finalize') }}">Finalize payroll</a>
+   <a href="{{ url_for('rpt_attendance') }}">Attendance report</a>
+   <a href="{{ url_for('rpt_salary') }}">Salary slip</a>
+   <a href="{{ url_for('rpt_late') }}">Late marks</a>
+  {% else %}
+   <a href="{{ url_for('my_attendance') }}">My attendance</a>
+   <a href="{{ url_for('my_payslip') }}">My payslip</a>
+   <a href="{{ url_for('my_leaves') }}">My leaves</a>
+  {% endif %}
+  <a href="{{ url_for('logout') }}">Logout</a>
+  <span>{{ session.name }} ({{ session.role }})</span>
+ {% endif %}
+</nav>
+<main>
+ {% with msgs = get_flashed_messages() %}{% for m in msgs %}<div class="flash">{{ m }}</div>{% endfor %}{% endwith %}
+ {% block body %}{% endblock %}
+</main></body></html>

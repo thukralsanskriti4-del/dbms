@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block body %}
+<h2>{{ title }}</h2>
+
+{% if filters %}
+<form method="get" class="filters">
+ {% for name, label, val in filters %}
+  <label>{{ label }}</label><input name="{{ name }}" value="{{ val }}">
+ {% endfor %}
+ <button type="submit">Show</button>
+</form>
+{% endif %}
+
+{% if fields %}
+<form method="post" action="{{ action }}">
+ {% for name, label, type in fields %}
+  <label>{{ label }}</label><input name="{{ name }}" type="{{ type }}">
+ {% endfor %}
+ <br><button type="submit">{{ button }}</button>
+</form>
+{% endif %}
+
+{% if rows is not none %}
+ {% if rows %}
+ <table>
+  <tr>{% for c in rows[0].keys() %}<th>{{ c }}</th>{% endfor %}</tr>
+  {% for r in rows %}<tr>{% for v in r.values() %}<td>{{ v if v is not none else '' }}</td>{% endfor %}</tr>{% endfor %}
+ </table>
+ {% else %}<p>No records.</p>{% endif %}
+{% endif %}
+{% endblock %}
